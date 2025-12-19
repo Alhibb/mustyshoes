@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Musty — Get Support</title>
+    <link rel="stylesheet" href="style/main.css">
+    <meta name="description" content="Contact Musty for orders, repairs, wholesale inquiries, and general support. Our team replies within one business day.">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html">Musty</a>
+            <nav class="nav">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <button id="cart-btn" class="cart-btn">Cart (<span id="cart-count">0</span>)</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <div class="hero-text">
+                <h1>Contact Us</h1>
+                <p>We’re here to help — whether you have a question about sizing, an order, repairs, or wholesale. Fill the form below or reach us by phone.</p>
+            </div>
+            <div class="hero-image">
+                <img src="usama-akram-s-gYAbQToXk-unsplash.jpg" alt="Contact Musty team">
+            </div>
+        </section>
+
+        <section>
+            <h2>Customer Support</h2>
+            <p>Email: <a href="mailto:support@musty.com">support@musty.com</a></p>
+            <p>Phone: +1 (555) 123-4567 — Mon–Fri 9am–6pm</p>
+
+            <h3>Contact Form</h3>
+            <form id="contact-form" action="#" method="post">
+                <label for="name">Full name</label><br>
+                <input id="name" name="name" class="input" type="text" required style="width:100%;padding:8px;margin:6px 0;border-radius:6px;border:1px solid #ddd"><br>
+
+                <label for="email">Email</label><br>
+                <input id="email" name="email" type="email" required style="width:100%;padding:8px;margin:6px 0;border-radius:6px;border:1px solid #ddd"><br>
+
+                <label for="topic">Topic</label><br>
+                <select id="topic" name="topic" style="width:100%;padding:8px;margin:6px 0;border-radius:6px;border:1px solid #ddd">
+                    <option>Order status</option>
+                    <option>Returns & exchanges</option>
+                    <option>Repairs</option>
+                    <option>Wholesale / B2B</option>
+                    <option>Other</option>
+                </select><br>
+
+                <label for="message">Message</label><br>
+                <textarea id="message" name="message" rows="8" required style="width:100%;padding:8px;margin:6px 0;border-radius:6px;border:1px solid #ddd"></textarea><br>
+
+                <button class="btn primary" type="submit">Send Message</button>
+            </form>
+
+            <p style="margin-top:18px">If your request is about a recent order, please include your order number and the email used at checkout to speed up service. For repair requests, include photos of the issue and any previous repair receipts.</p>
+
+            <h3>Corporate & Wholesale Inquiries</h3>
+            <p>For bulk orders, branding, or corporate gifting, contact <a href="mailto:biz@musty.com">biz@musty.com</a>. Our business team will respond with lead times, minimum order quantities, and sample options.</p>
+
+            <h3>Visit Us</h3>
+            <p>We host periodic trunk shows and pop-up events. Sign up for our newsletter to get alerts about upcoming shows, sample sales, and workshops.</p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; <span id="year"></span> Musty — All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // Simple client-side placeholder for the contact form: prevent default and show a confirmation.
+    document.getElementById('contact-form').addEventListener('submit', function(e){
+        e.preventDefault();
+        alert('Thanks — your message was sent. Our team will reply within one business day.');
+        e.target.reset();
+    });
+    </script>
+</body>
+</html>

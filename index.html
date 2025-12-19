@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musty — Shoes for Every Step</title>
+    <meta name="description" content="Musty — handcrafted, comfortable, and sustainable shoes built for everyday life. Explore our collections and find your perfect pair.">
+    <link rel="stylesheet" href="style/main.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html">Musty</a>
+            <nav class="nav">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <button id="cart-btn" class="cart-btn">Cart (<span id="cart-count">0</span>)</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero container">
+            <div class="hero-text">
+                <h1>Step into comfort. Step into Musty.</h1>
+                <p>Designed for long days and short adventures — Musty combines clean, modern silhouettes with time-tested construction. Our shoes are made to fit, support, and last.</p>
+                <a class="btn primary" href="#products">Shop Featured</a>
+            </div>
+            <div class="hero-image">
+                <img src="andres-jasso-PqbL_mxmaUE-unsplash.jpg" alt="Musty shoes">
+            </div>
+        </section>
+
+        <section class="container intro">
+            <h2>Made for real life</h2>
+            <p>From daily commutes to weekend trails, Musty shoes are engineered for comfort and endurance. We select materials with care, test for long-term performance, and design so repairs are possible — helping reduce waste and extend product life.</p>
+        </section>
+
+        <section id="products" class="container products">
+            <h2>Featured Shoes</h2>
+            <div id="product-grid" class="grid"></div>
+        </section>
+
+        <section class="container testimonials">
+            <h2>What customers say</h2>
+            <blockquote>"My Musty Runners are the most comfortable shoes I've owned. Great support and they still look new after months." — Jamie R.</blockquote>
+            <blockquote>"The repair service saved my favorite loafers. It's rare to find a brand this committed to sustainability." — Priya S.</blockquote>
+        </section>
+
+        <section class="container newsletter">
+            <h2>Stay in the loop</h2>
+            <p>Sign up for new releases, care tips, and local events.</p>
+            <form id="newsletter" action="#" method="post">
+                <input type="email" id="ns-email" placeholder="you@example.com" required style="padding:8px;border-radius:6px;border:1px solid #ddd;width:260px">
+                <button class="btn" type="submit">Subscribe</button>
+            </form>
+        </section>
+    </main>
+
+    <aside id="cart" class="cart">
+        <div class="cart-inner container">
+            <h3>Your Cart</h3>
+            <div id="cart-items"></div>
+            <div class="cart-footer">
+                <strong>Total: $<span id="cart-total">0.00</span></strong>
+                <button id="checkout" class="btn">Checkout</button>
+            </div>
+            <button id="close-cart" class="close-cart">Close</button>
+        </div>
+    </aside>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; <span id="year"></span> Musty — All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+    // Product data
+    const products = [
+        { id: 1, name: 'Runner Pro', price: 79.99, img: 'images/shoe1.svg' },
+        { id: 2, name: 'Everyday Sneak', price: 59.99, img: 'images/shoe2.svg' },
+        { id: 3, name: 'Classic Loafer', price: 89.99, img: 'images/shoe3.svg' },
+        { id: 4, name: 'Trail Blazer', price: 99.99, img: 'images/shoe4.svg' },
+        { id: 5, name: 'Summer Sandal', price: 39.99, img: 'images/shoe5.svg' },
+        { id: 6, name: 'Elegant Heel', price: 69.99, img: 'images/shoe6.svg' }
+    ];
+
+    const productGrid = document.getElementById('product-grid');
+    const cartBtn = document.getElementById('cart-btn');
+    const cartEl = document.getElementById('cart');
+    const closeCart = document.getElementById('close-cart');
+    const cartItemsEl = document.getElementById('cart-items');
+    const cartCountEl = document.getElementById('cart-count');
+    const cartTotalEl = document.getElementById('cart-total');
+
+    function renderProducts() {
+        productGrid.innerHTML = products.map(p => `
+            <article class="product">
+                <img src="₦{p.name}" alt="₦{p.name}">
+                <h4>₦{p.name}</h4>
+                <p class="price">₦₦{p.price.toFixed(2)}</p>
+                <button class="btn add" data-id="₦{p.id}">Add to cart</button>
+            </article>
+        `).join('');
+
+        document.querySelectorAll('.btn.add').forEach(btn => {
+            btn.addEventListener('click', e => {
+                const id = Number(e.currentTarget.dataset.id);
+                addToCart(id);
+            });
+        });
+    }
+
+    // Cart logic
+    const CART_KEY = 'musty_cart_v1';
+    function getCart() { return JSON.parse(localStorage.getItem(CART_KEY) || '[]'); }
+    function saveCart(cart) { localStorage.setItem(CART_KEY, JSON.stringify(cart)); }
+
+    function addToCart(id) {
+        const cart = getCart();
+        const entry = cart.find(i => i.id === id);
+        if (entry) entry.qty++;
+        else cart.push({ id, qty: 1 });
+        saveCart(cart);
+        updateCartUI();
+    }
+
+    function removeFromCart(id) {
+        let cart = getCart();
+        cart = cart.filter(i => i.id !== id);
+        saveCart(cart);
+        updateCartUI();
+    }
+
+    function updateCartUI() {
+        const cart = getCart();
+        const itemsHtml = cart.map(ci => {
+            const p = products.find(x => x.id === ci.id);
+            return `
+                <div class="cart-item">
+                    <img src="₦{p.img}" alt="₦{p.name}">
+                    <div class="cart-item-info">
+                        <div>₦{p.name}</div>
+                        <div>Qty: ₦{ci.qty} — ₦₦{(p.price * ci.qty).toFixed(2)}</div>
+                    </div>
+                    <button class="remove" data-id="₦{ci.id}">✕</button>
+                </div>
+            `;
+        }).join('') || '<p class="empty">Your cart is empty.</p>';
+
+        cartItemsEl.innerHTML = itemsHtml;
+        document.querySelectorAll('.remove').forEach(btn => {
+            btn.addEventListener('click', e => removeFromCart(Number(e.currentTarget.dataset.id)));
+        });
+
+        const total = cart.reduce((sum, ci) => {
+            const p = products.find(x => x.id === ci.id);
+            return sum + p.price * ci.qty;
+        }, 0);
+        cartTotalEl.textContent = total.toFixed(2);
+        cartCountEl.textContent = cart.reduce((s, i) => s + i.qty, 0);
+    }
+
+    cartBtn.addEventListener('click', () => cartEl.classList.add('open'));
+    closeCart.addEventListener('click', () => cartEl.classList.remove('open'));
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+    renderProducts();
+    updateCartUI();
+
+    // Newsletter form placeholder
+    document.getElementById('newsletter').addEventListener('submit', function(e){
+        e.preventDefault();
+        alert('Thanks for subscribing!');
+        e.target.reset();
+    });
+    </script>
+</body>
+</html> 
